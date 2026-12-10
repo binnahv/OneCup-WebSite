@@ -4,7 +4,7 @@ Follow these steps to set up and run the OneCup Reservation System locally.
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) (version 14 or higher)
+- [Node.js](https://nodejs.org/) (version 18 or higher)
 - [MongoDB](https://www.mongodb.com/) (installed and running)
 
 ## Steps
@@ -22,10 +22,16 @@ Open a terminal and run:
 
 ### 3. Configure Environment Variables
 
-Create a `.env` file in the root directory and add:
+Copy the example file and fill in your values:
 
-    MONGODB_URI=your_mongodb_connection_string
-    PORT=3000
+    cp .env.example .env
+
+```
+MONGODB_URI=your_mongodb_connection_string
+PORT=3000
+```
+
+Never commit the `.env` file — it is already listed in `.gitignore`.
 
 ### 4. Start the Application
 
