@@ -28,6 +28,25 @@ This project implements a complete system that allows users to:
 
 For installation and usage instructions, refer to the [Installation Guide](INSTALLATION.md).
 
+```bash
+npm install
+cp .env.example .env   # fill in MONGODB_URI
+npm run dev
+```
+
+## Project Documentation
+
+| Document | Description |
+|----------|-------------|
+| [Installation Guide](INSTALLATION.md) | How to run the project locally |
+| [API Reference](API_REFERENCE.md) | Available endpoints |
+| [Contributing](CONTRIBUTING.md) | How to contribute |
+| [Commit Convention](docs/CONVENTIONAL_COMMITS.md) | Conventional Commits rules (pt-BR) |
+| [Workflow](docs/WORKFLOW.md) | Branches, PRs, Definition of Done, versioning (pt-BR) |
+| [Sprints](docs/sprints/) | Sprint planning and retrospectives (pt-BR) |
+| [Roadmap](ROADMAP.md) | Upcoming releases (pt-BR) |
+| [Changelog](CHANGELOG.md) | Version history (pt-BR) |
+
 ---
 
 ## Business Rules
