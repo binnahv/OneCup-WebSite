@@ -11,17 +11,19 @@ Padrão de commits, documentação de processo, correções de segurança e API 
 ## ⬜ v1.2.0 — Qualidade (Sprint 02)
 - Testes automatizados da API com **Jest + Supertest** (criar reserva, reserva duplicada, fila)
 - **ESLint + Prettier** com `npm run lint`
-- Validação dos dados de entrada (data no passado, número de pessoas, formato de e-mail e telefone)
-- Respostas de erro padronizadas (`{ "error": "mensagem" }`) e mensagens em português
+- ~~Validação dos dados de entrada no servidor~~ ✅ adiantado na Sprint 01
+- ~~Respostas de erro padronizadas e em português~~ ✅ adiantado na Sprint 01
 
 ## ⬜ v1.3.0 — Experiência do usuário (Sprint 03)
-- Mostrar a posição na fila em tempo real
-- Feedback visual de carregamento e erro nos formulários
-- Layout responsivo revisado para celular
-- Acessibilidade básica (labels, contraste, navegação por teclado)
+- ~~Mostrar a posição na fila em tempo real~~ ✅ adiantado na Sprint 01
+- ~~Feedback visual de carregamento e erro nos formulários~~ ✅ adiantado na Sprint 01
+- ~~Layout responsivo revisado para celular~~ ✅ adiantado na Sprint 01
+- Revisão de acessibilidade com leitor de tela e teste de contraste
+- Gerar o QR Code da recepção apontando para `/fila`
 
 ## ⬜ v2.0.0 — Painel da cafeteria (Sprint 04+)
-- Área administrativa para confirmar reservas e chamar o próximo da fila
+- Área administrativa (com login da equipe) para confirmar reservas, ver os telefones e **chamar o próximo da fila** (status `notified`)
+- Proteger `GET /api/queue` e `GET /api/reservations`, hoje abertos
 - Política de no-show (liberar a mesa após o tempo de tolerância)
 - Deploy público (ex.: Render ou Railway) com link no README
 
