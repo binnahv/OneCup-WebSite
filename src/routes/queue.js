@@ -2,13 +2,17 @@ const express = require('express');
 const router = express.Router();
 const queueController = require('../controllers/queueController');
 
-// Add to queue
+// Entrar na fila (devolve um token que fica salvo no navegador)
 router.post('/', queueController.addToQueue);
 
-// Get current queue
+// Fila ativa na ordem de atendimento (uso da equipe)
 router.get('/', queueController.getQueue);
 
-// Remove from queue
-router.delete('/:id', queueController.removeFromQueue);
+// Posição de uma entrada
+router.get('/:id', queueController.getEntry);
+
+// Alterar dados e sair da fila exigem o token no cabeçalho x-queue-token
+router.put('/:id', queueController.requireToken, queueController.updateEntry);
+router.delete('/:id', queueController.requireToken, queueController.removeFromQueue);
 
 module.exports = router;

@@ -10,17 +10,13 @@ const port = process.env.PORT || 3000;
 const cors = require('cors');
 app.use(cors());
 
-// Debug: mostrar valor da variável de ambiente
-console.log('MONGODB_URI:', process.env.MONGODB_URI);
+// Valida a configuração sem imprimir a URI (ela contém usuário e senha do banco)
 if (!process.env.MONGODB_URI) {
-    console.error('ERRO: A variável de ambiente MONGODB_URI não está definida. Verifique seu arquivo .env e reinicie o servidor na pasta correta.');
+    console.error('ERRO: A variável de ambiente MONGODB_URI não está definida. Copie .env.example para .env, preencha os valores e reinicie o servidor.');
     process.exit(1);
 }
 // Connect to MongoDB
-mongoose.connect(process.env.MONGODB_URI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true
-}).then(() => {
+mongoose.connect(process.env.MONGODB_URI).then(() => {
     console.log('Connected to MongoDB Atlas');
 }).catch((error) => {
     console.error('Error connecting to MongoDB:', error);
@@ -42,15 +38,22 @@ const queueRoutes = require('./routes/queue');
 app.use('/api/reservations', reservationRoutes);
 app.use('/api/queue', queueRoutes);
 
-// Redirect root to index.html
-app.get('/', (req, res) => {
-  res.redirect('/index.html');
-});
+// Atalhos curtos (o QR Code da recepção aponta para /fila)
+app.get('/', (req, res) => res.redirect('/index.html'));
+app.get('/fila', (req, res) => res.redirect('/index.html?acao=fila'));
+app.get('/reservar', (req, res) => res.redirect('/index.html?acao=reserva'));
+app.get('/minha-reserva', (req, res) => res.redirect('/index.html?acao=minha-reserva'));
 
-// Serve static HTML files (generic handler for any .html in /views)
+// Páginas antigas agora são modais na tela inicial
+app.get('/FilaEspera.html', (req, res) => res.redirect(301, '/index.html?acao=fila'));
+app.get('/ReservarMesa.html', (req, res) => res.redirect(301, '/index.html?acao=reserva'));
+app.get('/LoginReserva.html', (req, res) => res.redirect(301, '/index.html?acao=minha-reserva'));
+
+// Serve os HTML da pasta /views (root impede acessar arquivos fora dela)
 app.get('/*.html', (req, res) => {
-    const fileName = req.path.substring(1); // remove leading '/'
-    res.sendFile(path.join(__dirname, '../views', fileName));
+    res.sendFile(req.path.substring(1), { root: path.join(__dirname, '../views') }, (err) => {
+        if (err) res.redirect('/index.html');
+    });
 });
 
 // Error handler

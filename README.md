@@ -12,10 +12,11 @@ This project implements a complete system that allows users to:
 
 ## Features
 
-- **Create Reservation**: Users can reserve a table by providing basic information.
-- **Manage Reservation**: Log in to view, edit, confirm, or cancel reservations.
-- **Queue System**: Users can enter a waiting queue if no reservations are available and get notified when it’s their turn.
-- **Real-time Status**: View current reservation or queue position.
+- **Quick queue (QR code)**: customers scan a QR code at the door (`/fila`), type only **name and phone** and wait. Staff call them by name or phone when their turn is near.
+- **Live position**: the queue screen updates by itself and shows when it's the customer's turn.
+- **Table reservation**: pick the day on a calendar and a time slot (morning, afternoon, evening). E-mail is optional.
+- **Manage reservation**: with **phone + 6-digit access code** the customer can view, edit or cancel.
+- **Light and dark themes**, mobile-first layout with bottom-sheet modals and a coffee cup loading animation.
 
 ## Technologies Used
 
@@ -54,7 +55,9 @@ npm run dev
 - **Reservation Priority**: Reservations are handled on a first-come, first-served basis. Users can book a table for a specific date and time, subject to availability.
 - **Queue System**: If no tables are available, users can join a waiting queue. The queue operates in order of arrival.
 - **Notifications**: Users are notified (via the application interface) when their reservation is confirmed or when their turn in the queue arrives.
-- **Reservation Limits**: Each user can hold only one active reservation at a time.
+- **Reservation Limits**: Each phone number can hold only one upcoming reservation at a time.
+- **Identification**: phone number identifies the customer; e-mail is optional. Reservations are protected by a 6-digit access code shown once after booking.
+- **Preferential service**: people over 60, people with disabilities, pregnant people and people with babies are placed ahead of the regular queue.
 - **Cancellation**: Users can cancel reservations or leave the queue at any time.
 - **Editing Reservations**: Existing reservations can be edited before the scheduled time, as long as there is availability.
 - **No-show Policy**: If a user does not confirm or show up within a grace period, the reservation may be released to the next in the queue.
