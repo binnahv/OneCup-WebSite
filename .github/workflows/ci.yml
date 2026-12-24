@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Lint, commits e auditoria
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Verificar sintaxe dos arquivos JS de src/
+        run: |
+          echo "Verificando sintaxe dos arquivos .js em src/..."
+          find src -name '*.js' -print0 | while IFS= read -r -d '' file; do
+            echo "node --check $file"
+            node --check "$file"
+          done
+
+      - name: Validar mensagens de commit (commitlint)
+        if: github.event_name == 'pull_request'
+        run: npx commitlint --from origin/${{ github.base_ref }} --to ${{ github.sha }} --verbose
+
+      - name: Auditoria de dependências (informativa)
+        continue-on-error: true
+        run: npm audit --audit-level=high
