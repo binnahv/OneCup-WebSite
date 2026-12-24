@@ -1,5 +1,7 @@
 # OneCup Queue System
 
+[![CI](https://github.com/binnahv/OneCup-WebSite/actions/workflows/ci.yml/badge.svg)](https://github.com/binnahv/OneCup-WebSite/actions/workflows/ci.yml)
+
 A web application designed to manage both **table reservations** and a **waiting queue** for the OneCup cafeteria.
 
 ## Description
